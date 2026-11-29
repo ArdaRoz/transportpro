@@ -25,8 +25,8 @@
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "EUR",
-    "lowPrice": "9.99",
-    "highPrice": "79.99"
+    "lowPrice": "14.99",
+    "highPrice": "249.99"
   },
   "keywords": "transport express, transport frigorifique, transport médical, transport nuit, messagerie, colis, palette, chauffeur indépendant"
 }
@@ -790,6 +790,72 @@ button,select,input{font-family:inherit;cursor:pointer}
   .nav-logo{font-size:0;gap:0}
   .nav-logo-icon{width:28px;height:28px}
 }
+/* Filtres de recherche (style manquant : ils s'affichaient en boutons blancs par défaut) */
+.tf-filter{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--bg2);border:1px solid var(--border);color:var(--gray-400);font:600 .82rem var(--font-b);cursor:pointer;white-space:nowrap;transition:var(--t)}
+.tf-filter:hover{color:var(--white);border-color:rgba(255,255,255,.2)}
+.tf-filter.active{background:rgba(255,92,0,.12);border-color:rgba(255,92,0,.5);color:var(--white)}
+#pricing .section-sub{margin-left:auto;margin-right:auto}
+/* ══ MON RÉSEAU ══ */
+.tpn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tpn-open{border-color:rgba(255,92,0,.35)!important;color:var(--white)!important}
+.tpn-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--orange);color:#fff;font-size:.72rem;font-weight:700}
+.tpn-bar{display:flex;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.07)}
+.tpn-b{flex:1;padding:6px 4px;border-radius:var(--r);font:600 .7rem var(--font-b);background:transparent;border:1px solid var(--border);color:var(--gray-400);cursor:pointer;transition:var(--t);white-space:nowrap}
+.tpn-b:hover{color:var(--white);border-color:rgba(255,255,255,.2)}
+.tpn-no.on,.tpn-no:hover{border-color:rgba(255,95,87,.5);color:#ff8a80}
+.tpn-later.on{background:rgba(255,184,0,.12);border-color:rgba(255,184,0,.5);color:#FFB800}
+.tpn-yes.on{background:rgba(0,200,150,.12);border-color:rgba(0,200,150,.5);color:var(--green)}
+.tpn-restore{color:var(--white)}
+.tpn-chip{display:inline-block;margin:6px 0 2px;padding:3px 9px;border-radius:999px;font-size:.68rem;font-weight:700}
+.tpn-chip-yes{background:rgba(0,200,150,.12);color:var(--green)}.tpn-chip-later{background:rgba(255,184,0,.12);color:#FFB800}.tpn-chip-no{background:rgba(255,95,87,.12);color:#ff8a80}
+.tpn-note-line{font-size:.74rem;color:var(--gray-400);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tf-card.tpn-masked{opacity:.5}
+.tpn-hidden{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--gray-400);margin:-8px 0 14px}
+.tpn-hidden button{background:none;border:none;color:var(--orange);font:600 .82rem var(--font-b);cursor:pointer;padding:0;text-decoration:underline}
+.tpn-mbox{margin:4px 24px 0;padding:14px;border-radius:var(--r-lg);background:rgba(255,92,0,.05);border:1px solid rgba(255,92,0,.18)}
+.tpn-mt{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.tpn-mrow{display:flex;gap:6px;margin-bottom:10px}
+.tpn-mb{flex:1;padding:10px 6px;border-radius:var(--r);font:600 .8rem var(--font-b);background:var(--bg3);border:1px solid var(--border);color:var(--gray-400);cursor:pointer;transition:var(--t)}
+.tpn-mb:hover{color:var(--white)}
+.tpn-ta{width:100%;min-height:62px;resize:vertical;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--white);font:400 1rem var(--font-b);padding:10px 12px;outline:none}
+.tpn-ta:focus{border-color:rgba(255,92,0,.45)}
+.tpn-ta-sm{min-height:44px;font-size:1rem;margin:8px 0}
+.tpn-hint{font-size:.72rem;color:var(--gray-600);margin-top:8px;line-height:1.5}
+.tpn-panel{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:70px 16px 16px;overflow-y:auto}
+.tpn-panel.open{display:flex}
+.tpn-box{width:100%;max-width:720px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;box-shadow:var(--shadow)}
+.tpn-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.tpn-head h3{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.tpn-head p{font-size:.82rem;color:var(--gray-400);margin-top:4px;line-height:1.5}
+.tpn-x{background:var(--bg3);border:1px solid var(--border);color:var(--white);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1rem;flex-shrink:0}
+.tpn-tabs{display:flex;gap:6px;margin:16px 0 14px;overflow-x:auto;scrollbar-width:none}
+.tpn-tab{flex-shrink:0;padding:9px 14px;border-radius:999px;background:var(--bg3);border:1px solid var(--border);color:var(--gray-400);font:600 .82rem var(--font-b);cursor:pointer}
+.tpn-tab b{margin-left:4px;color:var(--white)}
+.tpn-tab.on{border-color:rgba(255,92,0,.5);color:var(--white);background:rgba(255,92,0,.1)}
+.tpn-item{padding:14px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg3);margin-bottom:10px}
+.tpn-ih{display:flex;justify-content:space-between;gap:10px}
+.tpn-ih b{display:block;font-size:.95rem}.tpn-ih small{display:block;font-size:.76rem;color:var(--gray-400);margin-top:2px}
+.tpn-date{font-size:.7rem;color:var(--gray-600);white-space:nowrap}
+.tpn-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tpn-act{padding:7px 11px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--border);color:var(--gray-400);font-size:.78rem;font-weight:600;text-decoration:none}
+.tpn-call{color:var(--green);border-color:rgba(0,200,150,.25);background:rgba(0,200,150,.08)}
+.tpn-sel{margin-left:auto;background:var(--bg2);border:1px solid var(--border);color:var(--white);border-radius:var(--r);padding:7px 8px;font:600 .8rem var(--font-b)}
+.tpn-empty{text-align:center;color:var(--gray-400);font-size:.88rem;line-height:1.6;padding:36px 10px}
+.tpn-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.74rem;color:var(--gray-600)}
+.tpn-foot button{background:none;border:1px solid var(--border);color:var(--white);border-radius:var(--r);padding:8px 12px;font:600 .8rem var(--font-b);cursor:pointer}
+.tpn-snack{position:fixed;left:50%;bottom:24px;transform:translate(-50%,220px);display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);background:#1c1c1c;border:1px solid rgba(255,255,255,.12);color:var(--white);padding:12px 16px;border-radius:var(--r-lg);box-shadow:var(--shadow);font-size:.84rem;z-index:1001;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tpn-snack:not(.show){pointer-events:none;visibility:hidden;transition:transform .35s,visibility 0s .35s}
+.tpn-snack.show{transform:translate(-50%,0)}
+.tpn-snack button{background:none;border:none;color:var(--orange);font:700 .84rem var(--font-b);cursor:pointer;white-space:nowrap}
+@media(max-width:640px){
+  .tpn-b{font-size:.66rem;padding:7px 2px}
+  .tpn-mbox{margin:4px 16px 0}
+  .tpn-mrow{flex-wrap:wrap}.tpn-mb{flex:1 1 30%;font-size:.74rem;padding:10px 4px}
+  .tpn-panel{padding:64px 10px 10px}.tpn-box{padding:16px}
+  .tpn-sel{margin-left:0;width:100%}
+}
+.price-card-annuel{position:relative}
+.price-save{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:var(--amber,#FFB800);color:#1a1200;font-size:.75rem;font-weight:800;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -984,13 +1050,13 @@ button,select,input{font-family:inherit;cursor:pointer}
             <div class="bx-big"><small>Revenu net mensuel · exemple</small><span data-count="2981">2 981</span> €</div>
             <div class="bx-bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:84%" class="on"></i></div>
           </div>
-          <div class="bx-txt"><span class="bx-num">02</span><div><h3>Simulateur de revenus</h3><p>Votre tarif, vos livraisons, vos charges : voyez ce qu'il vous reste et votre seuil de rentabilité, en France et en Belgique.</p><span class="bx-go">Calculer mon revenu →</span></div><span class="tool-tag tool-tag-pro bx-tag">Inclus dans Pro &amp; Entreprise</span></div>
+          <div class="bx-txt"><span class="bx-num">02</span><div><h3>Simulateur de revenus</h3><p>Votre tarif, vos livraisons, vos charges : voyez ce qu'il vous reste et votre seuil de rentabilité, en France et en Belgique.</p><span class="bx-go">Calculer mon revenu →</span></div><span class="tool-tag tool-tag-pro bx-tag">Inclus dans Pro &amp; Annuel</span></div>
         </div>
         <div class="bx-card" onclick="accessTool('charges')">
           <div class="bx-vis bx-vis-ch">
             <div class="bx-rows"><div class="lbl"><span>Exemple · CDI France</span></div><div><span>Salaire brut</span><b>2 500 €</b></div><div><span>Salaire net</span><b>1 895 €</b></div><div><span>Charges patronales</span><b class="o">+ 1 008 €</b></div><div class="tot"><span>Coût total employeur</span><b>3 508 €</b></div></div>
           </div>
-          <div class="bx-txt"><span class="bx-num">03</span><div><h3>Simulateur de charges</h3><p>Combien coûte vraiment un chauffeur salarié ? CDI, CDD, intérim, alternance, en France et en Belgique.</p><span class="bx-go">Simuler une embauche →</span></div><span class="tool-tag tool-tag-pro bx-tag">Inclus dans Pro &amp; Entreprise</span></div>
+          <div class="bx-txt"><span class="bx-num">03</span><div><h3>Simulateur de charges</h3><p>Combien coûte vraiment un chauffeur salarié ? CDI, CDD, intérim, alternance, en France et en Belgique.</p><span class="bx-go">Simuler une embauche →</span></div><span class="tool-tag tool-tag-pro bx-tag">Inclus dans Pro &amp; Annuel</span></div>
         </div>
       </div>
     </div>
@@ -1007,7 +1073,7 @@ button,select,input{font-family:inherit;cursor:pointer}
           <div class="how-num">01</div>
           <div class="how-icon">💳</div>
           <h3>Choisissez votre plan</h3>
-          <p>Starter à 9€/mois pour la recherche, Pro à 29,99€/mois pour tous les outils illimités.</p>
+          <p>Starter à <span class="tp-sp">14,99</span>€/mois pour la recherche, Pro à 29,99€/mois pour tous les outils illimités.</p>
         </div>
         <div class="how-step">
           <div class="how-num">02</div>
@@ -1038,18 +1104,19 @@ button,select,input{font-family:inherit;cursor:pointer}
         <!-- STARTER -->
         <div class="price-card">
           <div class="price-name">Starter</div>
-          <div class="price-amount">9<span>.99€/mois</span></div>
+          <div class="price-amount" id="tpStarterAmount">14<span>.99€/mois</span></div>
           <div class="price-period">Accès à la recherche de transporteurs</div>
           <div class="price-features">
             <div class="price-feat"><span class="price-feat-icon">✓</span>Recherche de transporteurs</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>3 recherches par jour</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>Fiche complète des entreprises</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>Appel direct & site web</div>
+            <div class="price-feat"><span class="price-feat-icon">✓</span>📒 Mon réseau de prospection</div>
             <div class="price-feat price-feat-no"><span class="price-feat-icon">✗</span><span style="color:rgba(255,255,255,.25)">Simulateur de revenus</span></div>
             <div class="price-feat price-feat-no"><span class="price-feat-icon">✗</span><span style="color:rgba(255,255,255,.25)">Simulateur de charges</span></div>
             <div class="price-feat price-feat-no"><span class="price-feat-icon">✗</span><span style="color:rgba(255,255,255,.25)">Recherches illimitées</span></div>
           </div>
-          <button class="btn btn-outline btn-full btn-lg" onclick="msSignup(event, 'prc_starter-mw82039c')">Commencer — 9,99€/mois →</button>
+          <button class="btn btn-outline btn-full btn-lg" onclick="msSignup(event, TP_STARTER_PRICE)"><span>Commencer — <span class="tp-sp">14,99</span>€/mois →</span></button>
         </div>
 
         <!-- PRO -->
@@ -1062,6 +1129,7 @@ button,select,input{font-family:inherit;cursor:pointer}
             <div class="price-feat"><span class="price-feat-icon">✓</span>Recherches illimitées</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>Fiche complète des entreprises</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>Appel direct & site web</div>
+            <div class="price-feat"><span class="price-feat-icon">✓</span>📒 Mon réseau de prospection</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>✅ Simulateur de revenus</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>✅ Simulateur de charges</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>France & Belgique</div>
@@ -1070,20 +1138,21 @@ button,select,input{font-family:inherit;cursor:pointer}
           <button class="btn btn-primary btn-full btn-lg" onclick="msSignup(event, 'prc_pro-ei8103c9')">Commencer — 29,99€/mois →</button>
         </div>
 
-        <!-- ENTREPRISE -->
-        <div class="price-card price-card-entreprise">
-          <div class="price-name">Entreprise</div>
-          <div class="price-amount">79<span>.99€/mois</span></div>
-          <div class="price-period">Pour les sociétés de transport</div>
+        <!-- ANNUEL (remplace l'ancienne offre Entreprise) -->
+        <div class="price-card price-card-entreprise price-card-annuel">
+          <div class="price-save">💰 Économisez près de 110 €</div>
+          <div class="price-name">Annuel</div>
+          <div class="price-amount">249<span>.99€/an</span></div>
+          <div class="price-period">Soit 20,83 €/mois · tout le plan Pro pendant 12 mois</div>
           <div class="price-features">
-            <div class="price-feat"><span class="price-feat-icon">✓</span>Profil mis en avant dans les résultats</div>
-            <div class="price-feat"><span class="price-feat-icon">✓</span>Statistiques de visibilité</div>
-            <div class="price-feat"><span class="price-feat-icon">✓</span>Contact illimité des sociétés</div>
             <div class="price-feat"><span class="price-feat-icon">✓</span>Tout le plan Pro inclus</div>
-            <div class="price-feat"><span class="price-feat-icon">✓</span>Support VIP dédié</div>
-            <div class="price-feat"><span class="price-feat-icon">✓</span>Accès aux futures fonctionnalités</div>
+            <div class="price-feat"><span class="price-feat-icon">✓</span>Recherches illimitées</div>
+            <div class="price-feat"><span class="price-feat-icon">✓</span>Simulateurs de revenus &amp; de charges</div>
+            <div class="price-feat"><span class="price-feat-icon">✓</span>📒 Mon réseau de prospection</div>
+            <div class="price-feat"><span class="price-feat-icon">✓</span>Un seul paiement par an</div>
+            <div class="price-feat"><span class="price-feat-icon">✓</span>249,99 € au lieu de 359,88 € en Pro mensuel</div>
           </div>
-          <button class="btn btn-amber btn-full btn-lg" onclick="msSignup(event, 'prc_entreprise-ib6k0elp')">Commencer — 79,99€/mois →</button>
+          <button class="btn btn-amber btn-full btn-lg" onclick="msSignup(event, TP_ANNUAL_PRICE)">Commencer — 249,99€/an →</button>
         </div>
 
       </div>
@@ -1124,7 +1193,7 @@ button,select,input{font-family:inherit;cursor:pointer}
       <p>Rejoignez les chauffeurs qui utilisent TransportPro pour trouver des missions et optimiser leurs revenus.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
         <button class="btn btn-primary btn-lg" onclick="msSignup(event,'prc_pro-ei8103c9')">Commencer Pro — 29,99€/mois →</button>
-        <button class="btn btn-outline btn-lg" onclick="msSignup(event,'prc_starter-mw82039c')">Plan Starter — 9,99€/mois</button>
+        <button class="btn btn-outline btn-lg" onclick="msSignup(event, TP_STARTER_PRICE)"><span>Plan Starter — <span class="tp-sp">14,99</span>€/mois</span></button>
       </div>
     </div>
   </section>
@@ -1197,7 +1266,7 @@ button,select,input{font-family:inherit;cursor:pointer}
         </div>
         <button class="btn btn-primary" id="tfSearchBtn">🔍 Rechercher</button>
       </div>
-      <button class="btn-geo" id="tfGeoBtn">📡 Me géolocaliser</button>
+      <div class="tpn-row"><button class="btn-geo" id="tfGeoBtn">📡 Me géolocaliser</button><button class="btn-geo tpn-open" onclick="tpNetOpen()">📒 Mon réseau <span class="tpn-badge" id="tpNetBadge">0</span></button></div>
       
       <!-- FILTRES -->
       <div id="tfFilters" style="display:flex;gap:8px;flex-wrap:nowrap;margin-top:12px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none">
@@ -1220,6 +1289,7 @@ button,select,input{font-family:inherit;cursor:pointer}
             <option value="name">Nom A→Z</option>
           </select>
         </div>
+        <div class="tpn-hidden" id="tfHiddenInfo"></div>
         <div class="tf-cards" id="tfCards"></div>
       </div>
     </div>
@@ -1419,7 +1489,7 @@ button,select,input{font-family:inherit;cursor:pointer}
       <div style="max-width:700px;display:flex;flex-direction:column;gap:16px;padding-bottom:60px">
         <div class="testi-card">
           <h3 style="font-family:var(--font-h);font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--white)">Combien de recherches puis-je faire par jour avec le plan Starter ?</h3>
-          <p style="font-size:.9rem;color:rgba(255,255,255,.6)">Avec le plan Starter à 9,99€/mois, vous avez droit à 3 recherches par jour. Pour des recherches illimitées, passez au plan Pro à 29,99€/mois.</p>
+          <p style="font-size:.9rem;color:rgba(255,255,255,.6)">Avec le plan Starter à <span class="tp-sp">14,99</span>€/mois, vous avez droit à 3 recherches par jour. Pour des recherches illimitées, passez au plan Pro à 29,99€/mois.</p>
         </div>
         <div class="testi-card">
           <h3 style="font-family:var(--font-h);font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--white)">Puis-je annuler mon abonnement à tout moment ?</h3>
@@ -1439,7 +1509,7 @@ button,select,input{font-family:inherit;cursor:pointer}
         </div>
         <div class="testi-card">
           <h3 style="font-family:var(--font-h);font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--white)">Quelle est la différence entre Starter et Pro ?</h3>
-          <p style="font-size:.9rem;color:rgba(255,255,255,.6)">Le plan Starter (9,99€/mois) donne accès à la recherche de transporteurs avec 3 recherches par jour. Le plan Pro (29,99€/mois) inclut les recherches illimitées + le simulateur de revenus + le simulateur de charges salariales.</p>
+          <p style="font-size:.9rem;color:rgba(255,255,255,.6)">Le plan Starter (<span class="tp-sp">14,99</span>€/mois) donne accès à la recherche de transporteurs avec 3 recherches par jour. Le plan Pro (29,99€/mois) inclut les recherches illimitées + le simulateur de revenus + le simulateur de charges salariales.</p>
         </div>
         <div class="testi-card">
           <h3 style="font-family:var(--font-h);font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--white)">Mon paiement est-il sécurisé ?</h3>
@@ -1467,7 +1537,7 @@ button,select,input{font-family:inherit;cursor:pointer}
         </div>
         <div class="testi-card">
           <h3 style="font-family:var(--font-h);font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--white)">2. Abonnements et tarifs</h3>
-          <p style="font-size:.88rem">TransportPro propose trois formules d'abonnement mensuel : Starter (9,99€/mois), Pro (29,99€/mois) et Entreprise (79,99€/mois). Les prix sont indiqués en euros TTC. Le paiement est prélevé mensuellement via Stripe.</p>
+          <p style="font-size:.88rem">TransportPro propose trois formules d'abonnement : Starter (<span class="tp-sp">14,99</span>€/mois), Pro (29,99€/mois) et Annuel (249,99€/an, donnant accès à toutes les fonctionnalités du plan Pro pendant 12 mois). Les prix sont indiqués en euros TTC. Les formules mensuelles sont prélevées chaque mois et la formule annuelle une fois par an, via Stripe.</p>
         </div>
         <div class="testi-card">
           <h3 style="font-family:var(--font-h);font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--white)">3. Droit de rétractation et annulation</h3>
@@ -1535,6 +1605,19 @@ button,select,input{font-family:inherit;cursor:pointer}
     <div id="modalFooter" class="modal-footer"></div>
   </div>
 </div>
+<!-- MON RÉSEAU -->
+<div class="tpn-panel" id="tpnPanel" onclick="if(event.target===this)tpNetClose()">
+  <div class="tpn-box">
+    <div class="tpn-head"><div><h3>📒 Mon réseau</h3><p>Les sociétés que tu as appelées. Les « pas intéressées » ne réapparaissent plus dans tes recherches. Enregistré dans ton compte, sur tous tes appareils.</p></div><button class="tpn-x" onclick="tpNetClose()" aria-label="Fermer">✕</button></div>
+    <div class="tpn-tabs">
+      <button class="tpn-tab" data-k="yes" onclick="tpNetTab='yes';tpNetRenderPanel()">✓ Intéressées<b>0</b></button>
+      <button class="tpn-tab" data-k="later" onclick="tpNetTab='later';tpNetRenderPanel()">↻ À rappeler<b>0</b></button>
+      <button class="tpn-tab" data-k="no" onclick="tpNetTab='no';tpNetRenderPanel()">✕ Masquées<b>0</b></button>
+    </div>
+    <div id="tpnList"></div>
+    <div class="tpn-foot"><span>Astuce : ajoute une note après chaque appel.</span><button onclick="tpNetExport()">⬇ Exporter (Excel)</button></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1561,7 +1644,20 @@ function activePlans(list) {
   return (list || []).filter(isPlanActive);
 }
 // Plan Pro ou Entreprise ? Memberstack range le priceId soit directement, soit dans p.payment.priceId
-const PRO_PRICE_IDS = ['prc_pro-ei8103c9', 'prc_entreprise-ib6k0elp'];
+// ⚠ Offre annuelle : remplacer par l'identifiant du prix annuel créé dans Memberstack (plan Pro → prix annuel)
+const TP_ANNUAL_PRICE = 'prc_annuel-249-99-vm7h01um';
+// ⚠ Nouveau prix Starter 14,99 €/mois : remplacer par l'identifiant créé dans Memberstack (plan Starter → nouveau prix)
+const TP_STARTER_NEW_PRICE = 'prc_starter-14-99-ru7q0k0m';
+const TP_STARTER_OLD_PRICE = 'prc_starter-mw82039c';   // ancien prix 9,99 € : gardé pour les abonnés actuels
+const TP_STARTER_READY = !/A_REMPLACER/.test(TP_STARTER_NEW_PRICE);
+// Tant que le nouveau prix n'est pas branché, le site affiche ET encaisse l'ancien prix (9,99 €) : jamais de prix affiché différent du prix payé.
+const TP_STARTER_PRICE = TP_STARTER_READY ? TP_STARTER_NEW_PRICE : TP_STARTER_OLD_PRICE;
+(function tpApplyStarterPrice(){
+  if (TP_STARTER_READY) return;
+  document.querySelectorAll('.tp-sp').forEach(e => e.textContent = '9,99');
+  const a = document.getElementById('tpStarterAmount'); if (a) a.innerHTML = '9<span>.99€/mois</span>';
+})();
+const PRO_PRICE_IDS = ['prc_pro-ei8103c9', 'prc_entreprise-ib6k0elp', TP_ANNUAL_PRICE];
 const PRO_PLAN_IDS  = ['pln_pro-888003rj', 'pln_entreprise-237m0uzz'];
 function isProPlan(p) {
   if (!p) return false;
@@ -1721,14 +1817,16 @@ function autoCloseWelcome() {
 let _welcomeShown = false;
 // ══ MEMBERSTACK ══════════════════════
 const MS_PLANS = {
-  starter: 'prc_starter-mw82039c',
+  starter: TP_STARTER_PRICE,
   pro: 'prc_pro-ei8103c9',
-  entreprise: 'prc_entreprise-ib6k0elp'
+  annuel: TP_ANNUAL_PRICE,
+  entreprise: 'prc_entreprise-ib6k0elp' // ancienne offre : gardée pour les abonnés existants
 };
 
 async function msSignup(e, priceId) {
   e.preventDefault();
-  const PAID_PRICES = ['prc_starter-mw82039c', 'prc_pro-ei8103c9', 'prc_entreprise-ib6k0elp'];
+  if (priceId === TP_ANNUAL_PRICE && /A_REMPLACER/.test(priceId)) { showToast('L\'offre annuelle arrive très bientôt !', true); return; }
+  const PAID_PRICES = ['prc_starter-mw82039c', TP_STARTER_NEW_PRICE, 'prc_pro-ei8103c9', 'prc_entreprise-ib6k0elp', TP_ANNUAL_PRICE];
   const PAID_PLANS  = ['pln_starter-2c70ujw', 'pln_pro-888003rj', 'pln_entreprise-237m0uzz'];
   const getActivePaid = (mem) => activePlans(mem && mem.planConnections).filter(p =>
     PAID_PRICES.includes(p.priceId) || PAID_PRICES.includes(p.payment && p.payment.priceId) || PAID_PLANS.includes(p.planId)
@@ -1741,7 +1839,7 @@ async function msSignup(e, priceId) {
       // (évite qu'un client paie 2 abonnements en même temps, ex. Entreprise + Pro)
       const activePaid = getActivePaid(member);
       if (activePaid.length > 0) {
-        const samePlan = { 'prc_starter-mw82039c': 'pln_starter-2c70ujw', 'prc_pro-ei8103c9': 'pln_pro-888003rj', 'prc_entreprise-ib6k0elp': 'pln_entreprise-237m0uzz' }[priceId];
+        const samePlan = { 'prc_starter-mw82039c': 'pln_starter-2c70ujw', [TP_STARTER_NEW_PRICE]: 'pln_starter-2c70ujw', 'prc_pro-ei8103c9': 'pln_pro-888003rj', 'prc_entreprise-ib6k0elp': 'pln_entreprise-237m0uzz' }[priceId];
         if (activePaid.some(p => p.priceId === priceId || (p.payment && p.payment.priceId === priceId) || p.planId === samePlan)) {
           showToast('✓ Vous avez déjà cet abonnement', false);
         } else {
@@ -1854,7 +1952,7 @@ async function accessTool(tool) {
     
     // Check plan - status can be ACTIVE, active, or just exist
     const hasStarter = plans.some(p =>
-      p.priceId === 'prc_starter-mw82039c' || (p.payment && p.payment.priceId === 'prc_starter-mw82039c') || p.planId === 'pln_starter-2c70ujw'
+      [TP_STARTER_OLD_PRICE, TP_STARTER_NEW_PRICE].includes(p.priceId) || (p.payment && [TP_STARTER_OLD_PRICE, TP_STARTER_NEW_PRICE].includes(p.payment.priceId)) || p.planId === 'pln_starter-2c70ujw'
     );
     const hasPro = plans.some(isProPlan);
     applyProStatus(hasPro);
@@ -2270,13 +2368,25 @@ window.addEventListener('load', function() {
 
 function filterResults(results) {
   return results
-    .filter(c => isValidTransport(c));   // Pas de points relais / non-transport
+    .filter(c => isValidTransport(c))    // Pas de points relais / non-transport
+    .filter(c => tfShowHidden || tpNetStatus(c.id) !== 'no');   // Sociétés marquées « Pas intéressé » masquées
+}
+function tfHiddenInfoUpdate(){
+  const box=document.getElementById('tfHiddenInfo'); if(!box) return;
+  const n=tfResults.filter(c=>isValidTransport(c)&&tpNetStatus(c.id)==='no').length;
+  box.innerHTML = n ? `🙈 ${n} société${n>1?'s':''} masquée${n>1?'s':''} (pas intéressée${n>1?'s':''}) · <button onclick="tfToggleHidden()">${tfShowHidden?'Les cacher':'Les afficher'}</button>` : '';
+  const cs=document.querySelector('#tfCount span'); if(cs) cs.textContent=filterResults(tfResults).filter(c=>tpNetStatus(c.id)!=='no').length;
 }
 function tfPhotoUrl(name){return name?`/api/places?endpoint=photo&name=${encodeURIComponent(name)}&maxWidthPx=80`:null;}
 function tfRenderCards(){
   const grid=document.getElementById('tfCards');
+  tfHiddenInfoUpdate();
   if(!tfResults.length){grid.innerHTML=`<div class="tf-empty"><div class="tf-empty-icon">🔍</div><h3>Aucun résultat</h3><p>Essayez un rayon plus grand</p></div>`;return;}
   const filtered = filterResults(tfResults);
+  if(!filtered.length && tfResults.some(c=>isValidTransport(c)&&tpNetStatus(c.id)==='no')){
+    grid.innerHTML=`<div class="tf-empty"><div class="tf-empty-icon">🙈</div><h3>Toutes les sociétés de cette zone sont masquées</h3><p>Tu les as marquées « Pas intéressé ». Agrandis le rayon, change de ville, ou <a href="#" onclick="event.preventDefault();tfToggleHidden()" style="color:var(--orange)">affiche-les</a>.</p></div>`;
+    return;
+  }
   if(!filtered.length){
     const filterName = activeFilter ? `"${activeFilter}"` : '';
     grid.innerHTML=`<div class="tf-empty"><div class="tf-empty-icon">🔍</div><h3>Aucune société trouvée</h3><p>${activeFilter ? 'Aucune société ' + filterName + ' dans cette zone. Essayez un autre filtre ou un rayon plus grand.' : 'Essayez un rayon plus grand.'}</p></div>`;
@@ -2288,15 +2398,18 @@ function tfRenderCards(){
     const photo=tfPhotoUrl(c.photo);
     const img=photo?`<img data-photo="${esc(c.photo)}" alt="" onerror="this.parentElement.innerHTML='🏢'"/>`:'🏢';
     const badge=c.open===true?'<span class="tf-badge tf-badge-open">● Ouvert</span>':c.open===false?'<span class="tf-badge tf-badge-closed">● Fermé</span>':'';
-    return `<div class="tf-card" style="animation-delay:${i*55}ms" onclick="tfOpenModal(${tfResults.indexOf(c)})">
+    const ix=tfResults.indexOf(c);
+    return `<div class="tf-card${tpNetStatus(c.id)==='no'?' tpn-masked':''}" style="animation-delay:${i*55}ms" onclick="tfOpenModal(${ix})">
       <div class="tf-card-head"><div class="tf-avatar">${img}</div><div>${badge}</div></div>
       <div class="tf-name">${esc(c.name)}</div>
       <div class="tf-addr">📍 ${esc(c.address)}</div>
+      ${tpNetChip(c)}
       <div class="tf-stats"><div>${stars}</div><span class="tf-dist">${c.distance} km</span></div>
       <div class="tf-actions">
         ${c.phone?`<button class="tf-btn tf-btn-call" onclick="event.stopPropagation();window.location.href='tel:${telOf(c.phone)}'">📞 Appeler</button>`:`<button class="tf-btn tf-btn-call" onclick="event.stopPropagation();tfOpenModal(${tfResults.indexOf(c)})">📞 Contacter</button>`}
         <button class="tf-btn tf-btn-detail" onclick="event.stopPropagation();tfOpenModal(${tfResults.indexOf(c)})">Détails →</button>
       </div>
+      ${tpNetCardBar(c,ix)}
     </div>`;
   }).join('');
   tfLoadPhotos(grid);
@@ -2316,7 +2429,9 @@ function tfOpenModal(idx){
     ${c.rating?`<div class="modal-info-row"><span class="modal-info-icon">⭐</span><div class="modal-info-content"><span class="modal-info-label">Note Google</span><span class="modal-info-val" style="color:var(--amber)">${'★'.repeat(Math.floor(c.rating))} ${c.rating}/5 · ${c.reviews} avis</span></div></div>`:''}
     <div class="modal-info-row"><span class="modal-info-icon">🕐</span><div class="modal-info-content"><span class="modal-info-label">Statut</span><div>${hours}</div></div></div>
     <div class="modal-info-row"><span class="modal-info-icon">◎</span><div class="modal-info-content"><span class="modal-info-label">Distance</span><span class="modal-info-val" style="color:#5b8aff">${c.distance} km</span></div></div>
-  </div>`;
+  </div><div class="tpn-mbox" id="tpnModalBox"></div>`;
+  tpNetModalButtons(idx);
+  const snk=document.getElementById('tpnSnack'); if(snk) snk.classList.remove('show');
   let btns='';
   if(c.phone)btns+=`<button class="mbtn mbtn-call" onclick="window.location.href='tel:${telOf(c.phone)}'">📞 Appeler</button>`;
   if(safeUrl(c.website))btns+=`<button class="mbtn mbtn-web" data-url="${esc(safeUrl(c.website))}" onclick="window.open(this.dataset.url,'_blank','noopener')">🌐 Site web</button>`;
@@ -2704,6 +2819,188 @@ window.addEventListener('load', function() {
     io.observe(root.querySelector('.dm-win'));
   } else play(0);
 })();
+
+// ══ MON RÉSEAU : suivi de prospection (Pas intéressé / À rappeler / Intéressé + note) ══
+// Sauvegardé dans le compte Memberstack (Member JSON, clé "tpReseau") → suit l'abonné sur tous ses appareils.
+// Copie locale dans le navigateur pour aller vite et ne rien perdre hors connexion.
+const TPN_KEY = 'tpReseau';
+const TPN_LABEL = { yes: '✓ Intéressé', later: '↻ À rappeler', no: '✕ Pas intéressé' };
+let tpNet = { v: 1, items: {} }, tpNetMember = null, tpNetLoaded = false, tpNetTimer = null, tfShowHidden = false, tpNetTab = 'yes', tpNetUndo = null;
+
+function tpNetLocalKey() { return 'tp_net_' + (tpNetMember || 'anon'); }
+function tpNetStatus(id) { const it = tpNet.items[id]; return it && it.s ? it.s : ''; }
+function tpNetMerge(a, b) {
+  const out = { v: 1, items: Object.assign({}, (a && a.items) || {}) };
+  Object.entries((b && b.items) || {}).forEach(([k, v]) => { if (!out.items[k] || (v.t || 0) > (out.items[k].t || 0)) out.items[k] = v; });
+  return out;
+}
+function tpNetPrune() {
+  const now = Date.now(), items = tpNet.items;
+  Object.keys(items).forEach(k => { const it = items[k]; if (!it.s && !it.n && now - (it.t || 0) > 30 * 864e5) delete items[k]; });
+  if (JSON.stringify(tpNet).length > 90000) {
+    // Trop gros : on allège les sociétés « pas intéressées » (on garde juste de quoi les masquer)
+    Object.values(items).forEach(it => { if (it.s === 'no') { delete it.phone; delete it.web; delete it.maps; delete it.addr; } });
+  }
+}
+async function tpNetLoad() {
+  try { const r = await window.$memberstackDom.getCurrentMember(); tpNetMember = (r && r.data && r.data.id) || null; } catch (e) {}
+  try { const l = JSON.parse(localStorage.getItem(tpNetLocalKey()) || 'null'); if (l && l.items) tpNet = l; } catch (e) {}
+  if (tpNetMember && window.$memberstackDom.getMemberJSON) {
+    try {
+      const r = await window.$memberstackDom.getMemberJSON();
+      const remote = r && r.data && r.data[TPN_KEY];
+      if (remote && remote.items) tpNet = tpNetMerge(tpNet, remote);
+    } catch (e) { console.warn('Mon réseau : lecture du compte impossible', e); }
+  }
+  tpNetLoaded = true;
+  try { localStorage.setItem(tpNetLocalKey(), JSON.stringify(tpNet)); } catch (e) {}
+  tpNetBadge();
+  if (tfResults && tfResults.length) tfRenderCards();
+}
+function tpNetSave() {
+  tpNetPrune();
+  try { localStorage.setItem(tpNetLocalKey(), JSON.stringify(tpNet)); } catch (e) {}
+  tpNetBadge();
+  clearTimeout(tpNetTimer);
+  tpNetTimer = setTimeout(async () => {
+    if (!tpNetMember || !window.$memberstackDom.updateMemberJSON) return;
+    try {
+      const r = await window.$memberstackDom.getMemberJSON();
+      const json = (r && r.data && typeof r.data === 'object') ? r.data : {};
+      tpNet = tpNetMerge(json[TPN_KEY], tpNet);   // nos changements (plus récents) gagnent
+      json[TPN_KEY] = tpNet;
+      await window.$memberstackDom.updateMemberJSON({ json });
+      try { localStorage.setItem(tpNetLocalKey(), JSON.stringify(tpNet)); } catch (e) {}
+    } catch (e) {
+      console.warn('Mon réseau : sauvegarde en ligne impossible', e);
+      showToast('⚠ Sauvegarde en ligne impossible : gardée sur cet appareil', true);
+    }
+  }, 900);
+}
+function tpNetSet(c, s) {
+  if (!c || !c.id) return;
+  const old = tpNet.items[c.id] || {}, now = Date.now();
+  if (old.s === s) s = '';            // re-cliquer = annuler le statut
+  tpNet.items[c.id] = Object.assign({}, old, {
+    s, t: now, name: c.name || old.name || '', addr: c.address || old.addr || '', phone: c.phone || old.phone || '',
+    web: safeUrl(c.website) || old.web || '', maps: safeUrl(c.gmaps) || old.maps || '', d: old.s ? (old.d || now) : now
+  });
+  tpNetSave();
+}
+function tpNetNote(id, text) {
+  const it = tpNet.items[id]; const c = tfResults.find(r => r.id === id);
+  if (!it && c) { tpNet.items[id] = { s: '', t: Date.now(), name: c.name, addr: c.address, phone: c.phone || '', web: safeUrl(c.website), maps: safeUrl(c.gmaps), d: Date.now() }; }
+  if (!tpNet.items[id]) return;
+  tpNet.items[id].n = String(text || '').slice(0, 300); tpNet.items[id].t = Date.now();
+  tpNetSave();
+}
+function tpNetBadge() {
+  const b = document.getElementById('tpNetBadge'); if (!b) return;
+  b.textContent = Object.values(tpNet.items).filter(it => it.s === 'yes' || it.s === 'later').length;
+}
+// Action depuis une carte ou la fiche
+function tfNetAct(idx, s, fromModal) {
+  const c = tfResults[idx]; if (!c) return;
+  const before = tpNetStatus(c.id);
+  tpNetSet(c, s);
+  const now = tpNetStatus(c.id);
+  if (now === 'no' && !tfShowHidden) {
+    tpNetUndo = { id: c.id, prev: before };
+    tpNetSnack(`« ${c.name} » masquée : elle n'apparaîtra plus dans tes recherches.`);
+    if (fromModal) closeModal();
+  } else if (now) {
+    showToast(now === 'yes' ? '✓ Ajoutée à ton réseau' : '↻ Ajoutée à « À rappeler »');
+  }
+  tfRenderCards();
+  if (fromModal && document.getElementById('modalOverlay').classList.contains('open')) tpNetModalButtons(idx);
+}
+function tpNetSnack(msg) {
+  let s = document.getElementById('tpnSnack');
+  if (!s) { s = document.createElement('div'); s.id = 'tpnSnack'; s.className = 'tpn-snack'; document.body.appendChild(s); }
+  s.innerHTML = `<span>${esc(msg)}</span><button onclick="tpNetUndoLast()">Annuler</button>`;
+  s.classList.add('show'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('show'), 8000);
+}
+function tpNetUndoLast() {
+  if (!tpNetUndo) return;
+  const it = tpNet.items[tpNetUndo.id]; if (it) { it.s = tpNetUndo.prev; it.t = Date.now(); }
+  tpNetUndo = null; tpNetSave(); tfRenderCards();
+  const s = document.getElementById('tpnSnack'); if (s) s.classList.remove('show');
+}
+function tfToggleHidden() { tfShowHidden = !tfShowHidden; tfRenderCards(); }
+function tpNetCardBar(c, idx) {
+  const s = tpNetStatus(c.id);
+  const b = (k, label) => `<button class="tpn-b tpn-${k}${s === k ? ' on' : ''}" onclick="event.stopPropagation();tfNetAct(${idx},'${k}')" title="${TPN_LABEL[k]}">${label}</button>`;
+  return `<div class="tpn-bar">${s === 'no' ? `<button class="tpn-b tpn-restore" onclick="event.stopPropagation();tfNetAct(${idx},'no')">↺ Remettre dans les résultats</button>` : b('no', '✕ Pas intéressé') + b('later', '↻ Rappeler') + b('yes', '✓ Intéressé')}</div>`;
+}
+function tpNetChip(c) {
+  const it = tpNet.items[c.id]; if (!it || (!it.s && !it.n)) return '';
+  const chip = it.s ? `<span class="tpn-chip tpn-chip-${it.s}">${TPN_LABEL[it.s]}</span>` : '';
+  const note = it.n ? `<div class="tpn-note-line">📝 ${esc(it.n)}</div>` : '';
+  return chip + note;
+}
+function tpNetModalButtons(idx) {
+  const c = tfResults[idx], box = document.getElementById('tpnModalBox'); if (!c || !box) return;
+  const s = tpNetStatus(c.id), it = tpNet.items[c.id] || {};
+  const b = (k, label) => `<button class="tpn-mb tpn-${k}${s === k ? ' on' : ''}" onclick="tfNetAct(${idx},'${k}',true)">${label}</button>`;
+  box.innerHTML = `<div class="tpn-mt">Après ton appel</div>
+    <div class="tpn-mrow">${b('no', '✕ Pas intéressé')}${b('later', '↻ À rappeler')}${b('yes', '✓ Intéressé')}</div>
+    <textarea class="tpn-ta" id="tpnNote" maxlength="300" placeholder="Note perso : rappeler lundi, demander Karim…">${esc(it.n || '')}</textarea>
+    <div class="tpn-hint">« Pas intéressé » masque cette société de tes prochaines recherches. Tout est enregistré dans ton compte.</div>`;
+  const ta = document.getElementById('tpnNote'); let t;
+  ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { tpNetNote(c.id, ta.value); tfRenderCards(); }, 600); });
+}
+// Panneau « Mon réseau »
+function tpNetOpen(tab) {
+  if (tab) tpNetTab = tab;
+  document.getElementById('tpnPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  tpNetRenderPanel();
+}
+function tpNetClose() { document.getElementById('tpnPanel').classList.remove('open'); document.body.style.overflow = ''; }
+function tpNetRenderPanel() {
+  const all = Object.entries(tpNet.items).filter(([, it]) => it.s);
+  const cnt = k => all.filter(([, it]) => it.s === k).length;
+  document.querySelectorAll('.tpn-tab').forEach(t => {
+    const k = t.dataset.k; t.classList.toggle('on', k === tpNetTab); t.querySelector('b').textContent = cnt(k);
+  });
+  const list = all.filter(([, it]) => it.s === tpNetTab).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+  const box = document.getElementById('tpnList');
+  if (!list.length) {
+    box.innerHTML = `<div class="tpn-empty">${tpNetTab === 'yes' ? 'Aucune société intéressée pour l\'instant.<br>Après un appel, clique sur « ✓ Intéressé » sur la fiche.' : tpNetTab === 'later' ? 'Aucune société à rappeler.' : 'Aucune société masquée.'}</div>`;
+    return;
+  }
+  box.innerHTML = list.map(([id, it]) => {
+    const date = new Date(it.d || it.t).toLocaleDateString('fr-BE');
+    const tel = it.phone ? `<a class="tpn-act tpn-call" href="tel:${telOf(it.phone)}">📞 ${esc(it.phone)}</a>` : '';
+    const web = safeUrl(it.web) ? `<a class="tpn-act" href="${esc(safeUrl(it.web))}" target="_blank" rel="noopener">🌐 Site</a>` : '';
+    const map = safeUrl(it.maps) ? `<a class="tpn-act" href="${esc(safeUrl(it.maps))}" target="_blank" rel="noopener">🗺 Maps</a>` : '';
+    const sid = esc(id);
+    return `<div class="tpn-item">
+      <div class="tpn-ih"><div><b>${esc(it.name || 'Société')}</b><small>${esc(it.addr || '')}</small></div><span class="tpn-date">depuis le ${date}</span></div>
+      <textarea class="tpn-ta tpn-ta-sm" data-id="${sid}" maxlength="300" placeholder="Ajouter une note…">${esc(it.n || '')}</textarea>
+      <div class="tpn-acts">${tel}${web}${map}
+        <select class="tpn-sel" data-id="${sid}"><option value="yes"${it.s === 'yes' ? ' selected' : ''}>✓ Intéressé</option><option value="later"${it.s === 'later' ? ' selected' : ''}>↻ À rappeler</option><option value="no"${it.s === 'no' ? ' selected' : ''}>✕ Pas intéressé (masqué)</option><option value="">Retirer du suivi</option></select>
+      </div></div>`;
+  }).join('');
+  box.querySelectorAll('.tpn-sel').forEach(sel => sel.addEventListener('change', () => {
+    const it = tpNet.items[sel.dataset.id]; if (!it) return;
+    it.s = sel.value; it.t = Date.now(); tpNetSave(); tpNetRenderPanel(); if (tfResults.length) tfRenderCards();
+  }));
+  box.querySelectorAll('textarea[data-id]').forEach(ta => { let t; ta.addEventListener('input', () => {
+    clearTimeout(t); t = setTimeout(() => { const it = tpNet.items[ta.dataset.id]; if (!it) return; it.n = ta.value.slice(0, 300); it.t = Date.now(); tpNetSave(); }, 600);
+  }); });
+}
+function tpNetExport() {
+  const rows = Object.values(tpNet.items).filter(it => it.s === 'yes' || it.s === 'later');
+  if (!rows.length) { showToast('Rien à exporter pour l\'instant', true); return; }
+  const q = v => '"' + String(v || '').replace(/"/g, '""') + '"';
+  const csv = '﻿' + ['Statut;Société;Adresse;Téléphone;Site web;Note;Depuis le'].concat(rows.map(it =>
+    [it.s === 'yes' ? 'Intéressé' : 'À rappeler', it.name, it.addr, it.phone, it.web, it.n, new Date(it.d || it.t).toLocaleDateString('fr-BE')].map(q).join(';'))).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'mon-reseau-transportpro.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tpNetClose(); });
+window.addEventListener('load', () => setTimeout(tpNetLoad, 1200));
 </script>
 </body>
 </html>
