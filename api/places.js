@@ -13,15 +13,15 @@
 
 const MS_APP_ID = 'app_cmouj89r400020sz3f45tfk3e';
 const MS_ADMIN = 'https://admin.memberstack.com';
-const PAID_PRICES = ['prc_starter-mw82039c', 'prc_pro-ei8103c9', 'prc_entreprise-ib6k0elp'];
+const PAID_PRICES = ['prc_starter-mw82039c', 'prc_starter-14-99-ru7q0k0m', 'prc_pro-ei8103c9', 'prc_annuel-249-99-vm7h01um', 'prc_entreprise-ib6k0elp'];
 const PAID_PLANS = ['pln_starter-2c70ujw', 'pln_pro-888003rj', 'pln_entreprise-237m0uzz'];
-const PRO_PRICES = ['prc_pro-ei8103c9', 'prc_entreprise-ib6k0elp'];
+const PRO_PRICES = ['prc_pro-ei8103c9', 'prc_annuel-249-99-vm7h01um', 'prc_entreprise-ib6k0elp'];
 const PRO_PLANS = ['pln_pro-888003rj', 'pln_entreprise-237m0uzz'];
 const INACTIVE = ['CANCELED', 'CANCELLED', 'ENDED', 'EXPIRED', 'INACTIVE', 'UNPAID', 'INCOMPLETE_EXPIRED', 'REQUIRES_PAYMENT'];
 const STARTER_DAILY_LIMIT = 3;
-const PRO_DAILY_LIMIT = 300;          // garde-fou anti-abus (compte piraté), jamais atteint par un vrai client
-const CALLS_PER_SEARCH = 8;           // une recherche = 3 à 6 requêtes Google selon le filtre
-const REQUESTS_PER_MINUTE = 300;      // anti-spam par membre (photos comprises)
+const PRO_DAILY_LIMIT = 100;          // garde-fou anti-abus (compte piraté ou partagé), jamais atteint par un vrai client
+const CALLS_PER_SEARCH = 3;           // une recherche = 2 requêtes Google (site du 07/12/2026)
+const REQUESTS_PER_MINUTE = 30;       // anti-spam par membre (plus de photos depuis le 07/12/2026)
 const ALLOWED_ORIGINS = ['https://transportpro.pro', 'https://www.transportpro.pro'];
 
 // Petits caches en mémoire (gardés tant que le serveur Vercel reste "chaud")
@@ -158,9 +158,9 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'TOO_MANY', message: 'Trop de requêtes, patientez une minute.' });
   }
 
-  // ── GET requests: geocode, autocomplete, photo ──────────────────────────
+  // ── GET request: geocode ──────────────────────────
   if (req.method === 'GET') {
-    const { endpoint, address, input, name, maxWidthPx, language } = req.query;
+    const { endpoint, address, language } = req.query;
     const lang = /^[a-z]{2}$/.test(language || '') ? language : 'fr';
 
     if (endpoint === 'geocode') {
@@ -173,34 +173,7 @@ export default async function handler(req, res) {
       return res.status(200).json(data);
     }
 
-    if (endpoint === 'autocomplete') {
-      if (typeof input !== 'string' || !input.trim() || input.length > 150) {
-        return res.status(400).json({ error: 'Texte invalide' });
-      }
-      const url = `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(input)}&types=(cities)&language=${lang}&key=${GKEY}`;
-      const r = await fetch(url);
-      const data = await r.json();
-      return res.status(200).json(data);
-    }
-
-    if (endpoint === 'photo') {
-      // name = resource name like "places/xxx/photos/yyy"
-      // Sécurité : n'accepter qu'un vrai nom de photo Google (sinon le proxy pourrait appeler d'autres API Google avec la clé)
-      if (typeof name !== 'string' || !/^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/.test(name)) {
-        return res.status(400).json({ error: 'Nom de photo invalide' });
-      }
-      const width = Math.min(Math.max(parseInt(maxWidthPx, 10) || 80, 16), 400);
-      const url = `https://places.googleapis.com/v1/${name}/media?maxWidthPx=${width}&key=${GKEY}&skipHttpRedirect=false`;
-      const r = await fetch(url, { redirect: 'follow' });
-      if (!r.ok) {
-        return res.status(r.status).json({ error: 'Photo not found' });
-      }
-      const contentType = r.headers.get('content-type') || 'image/jpeg';
-      const buf = await r.arrayBuffer();
-      res.setHeader('Content-Type', contentType);
-      res.setHeader('Cache-Control', 'private, max-age=86400');
-      return res.status(200).send(Buffer.from(buf));
-    }
+    // (autocomplete et photos supprimés le 07/12/2026 : inutilisés et payants)
 
     return res.status(400).json({ error: 'Unknown endpoint' });
   }
@@ -252,7 +225,7 @@ export default async function handler(req, res) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.location,places.rating,places.userRatingCount,places.currentOpeningHours,places.photos,places.nationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.types,places.primaryType',
+          'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.location,places.rating,places.userRatingCount,places.nationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.types,places.primaryType',
         },
         body: JSON.stringify(payload),
       });
