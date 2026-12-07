@@ -2030,18 +2030,6 @@ function tfShowRefusal(err){
   showToast('⚠ '+err.message,true);
   document.getElementById('tfCards').innerHTML=`<div class="tf-empty"><div class="tf-empty-icon">🔒</div><h3>Recherche impossible</h3><p>${esc(err.message)}</p></div>`;
 }
-// Photos : chargées avec le token (une balise <img> ne peut pas l'envoyer), seulement quand elles deviennent visibles
-const tfPhotoCache=new Map();
-async function tfFetchPhoto(img){
-  const name=img.getAttribute('data-photo');img.removeAttribute('data-photo');
-  try{
-    let u=tfPhotoCache.get(name);
-    if(!u){const r=await tfApi(tfPhotoUrl(name));if(!r.ok)throw new Error('photo');u=URL.createObjectURL(await r.blob());tfPhotoCache.set(name,u);}
-    img.src=u;
-  }catch(e){img.dispatchEvent(new Event('error'));}
-}
-const tfPhotoObserver=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tfPhotoObserver.unobserve(e.target);tfFetchPhoto(e.target);}}),{rootMargin:'200px'}):null;
-function tfLoadPhotos(root){root.querySelectorAll('img[data-photo]').forEach(img=>{if(tfPhotoObserver)tfPhotoObserver.observe(img);else tfFetchPhoto(img);});}
 let tfResults = [], tfLat = null, tfLng = null, tfLabel = '';
 function km(a,b,c,d){const R=6371,dL=(c-a)*Math.PI/180,dG=(d-b)*Math.PI/180;const x=Math.sin(dL/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dG/2)**2;return Math.round(R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*10)/10;}
 
@@ -2065,37 +2053,27 @@ async function tfSearch() {
   res.scrollIntoView({ behavior:'smooth', block:'start' });
   try {
     if (city) {
-      const r = await tfApi(`/api/places?endpoint=geocode&address=${encodeURIComponent(sanitizedCity)}&language=fr`);
-      await tfCheckRefusal(r);
-      const d = await r.json();
-      if (d.status !== 'OK') throw new Error(`Ville "${city}" introuvable`);
-      tfLat = d.results[0].geometry.location.lat;
-      tfLng = d.results[0].geometry.location.lng;
-      tfLabel = d.results[0].formatted_address;
-    }
-    const queries = filterQueries[activeFilter] || filterQueries[''];
-    const seen = new Map();
-    for (const q of queries) {
-      try {
-        const r = await tfApi('/api/places', {
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({endpoint:'searchText',textQuery:q,locationBias:{circle:{center:{latitude:tfLat,longitude:tfLng},radius}},languageCode:'fr',maxResultCount:20})
-        }, sid);
+      const gk = sanitizedCity.toLowerCase();
+      let g = tfGeoCache.get(gk);
+      if (!g) {
+        const r = await tfApi(`/api/places?endpoint=geocode&address=${encodeURIComponent(sanitizedCity)}&language=fr`);
         await tfCheckRefusal(r);
         const d = await r.json();
-        if (d.error) console.warn('Places API error:', d.error);
-        (d.places||[]).forEach(p=>{if(!seen.has(p.id))seen.set(p.id,p);});
-      } catch(e){ if (e.refusal) throw e; console.warn('Query failed:', e.message); }
+        if (d.status !== 'OK') throw new Error(`Ville "${city}" introuvable`);
+        g = { lat: d.results[0].geometry.location.lat, lng: d.results[0].geometry.location.lng, label: d.results[0].formatted_address };
+        tfGeoCache.set(gk, g);
+      }
+      tfLat = g.lat; tfLng = g.lng; tfLabel = g.label;
     }
-    tfResults = Array.from(seen.values()).map(p=>({
+    const run = await tfRunQueries(radius, sid);
+    tfResults = run.places.map(p=>({
       id:p.id,name:p.displayName?.text||'Nom inconnu',address:p.formattedAddress||'Adresse non disponible',
       rating:p.rating??null,reviews:p.userRatingCount??0,open:p.currentOpeningHours?.openNow??null,
-      photo:p.photos?.[0]?.name??null,distance:km(tfLat,tfLng,p.location?.latitude??tfLat,p.location?.longitude??tfLng),
+      photo:null,distance:km(tfLat,tfLng,p.location?.latitude??tfLat,p.location?.longitude??tfLng),
       phone:p.nationalPhoneNumber??null,website:p.websiteUri??null,gmaps:p.googleMapsUri??null,
       types:p.types||[],primaryType:p.primaryType||'',
     })).filter(c=>c.distance<=radius/1000).sort((a,b)=>a.distance-b.distance);
-    incrementSearch();
+    if (!run.cached) incrementSearch();   // un résultat déjà en mémoire ne coûte rien : il ne compte pas
     const filteredCount = filterResults(tfResults).length;
     document.getElementById('tfCount').innerHTML=`<span>${filteredCount}</span> société${filteredCount>1?'s':''} trouvée${filteredCount>1?'s':''} <span style="color:var(--gray-600,rgba(255,255,255,.3));font-size:.8rem;font-weight:400">(${tfResults.length} au total)</span>`;
     document.getElementById('tfLoc').textContent = userHasPro 
@@ -2157,6 +2135,45 @@ const filterQueries = {
     'internationaal transportbedrijf'
   ]
 };
+
+// ══ ÉCONOMIES GOOGLE ══════════════════════════════════════════════════════
+// Chaque phrase de recherche = 1 appel Google payant : 2 maximum par recherche.
+const TF_NL = /transportbedrijf|koeriersbedrijf|koeltransport|internationaal|goederenvervoer|nachttransport/i;
+function tfQueriesFor(filter) {
+  const all = filterQueries[filter] || filterQueries[''];
+  const fr = all.filter(q => !TF_NL.test(q));
+  const nl = all.filter(q => TF_NL.test(q));
+  const inBelgium = /belgi|belgique|belgien/i.test(tfLabel || '');
+  // 2 appels Google maximum par recherche (France : 2 en français ; Belgique : 1 français + 1 néerlandais)
+  return inBelgium && nl.length ? [fr[0], nl[0]] : fr.slice(0, 2);
+}
+// Même ville + même rayon + même filtre dans les 30 dernières minutes : on réutilise
+// le résultat déjà payé au lieu de rappeler Google.
+const tfPlacesCache = new Map();
+const tfGeoCache = new Map();
+const TF_CACHE_MS = 30 * 60 * 1000;
+async function tfRunQueries(radius, sid) {
+  const key = [tfLat.toFixed(4), tfLng.toFixed(4), radius, activeFilter || ''].join('|');
+  const hit = tfPlacesCache.get(key);
+  if (hit && Date.now() - hit.t < TF_CACHE_MS) return { places: hit.places, cached: true };
+  const seen = new Map();
+  for (const q of tfQueriesFor(activeFilter)) {
+    try {
+      const r = await tfApi('/api/places', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({endpoint:'searchText',textQuery:q,locationBias:{circle:{center:{latitude:tfLat,longitude:tfLng},radius}},languageCode:'fr',maxResultCount:20})
+      }, sid);
+      await tfCheckRefusal(r);
+      const d = await r.json();
+      if (d.error) console.warn('Places API error:', d.error);
+      (d.places||[]).forEach(p=>{if(!seen.has(p.id))seen.set(p.id,p);});
+    } catch(e){ if (e.refusal) throw e; console.warn('Query failed:', e.message); }
+  }
+  const places = Array.from(seen.values());
+  if (places.length) tfPlacesCache.set(key, { t: Date.now(), places });
+  return { places, cached: false };
+}
 
 // ══ FILTRE QUALITÉ : on ne garde QUE des sociétés de transport ══════════════
 // Texte sans accents, en minuscules, pour comparer facilement
@@ -2296,44 +2313,22 @@ async function tfSearchWithFilter() {
   isSearching = true;
   const sid = tfNewSearchId();
   const radius = parseInt(document.getElementById('tfRadius').value);
-  const queries = filterQueries[activeFilter] || filterQueries[''];
   
   const res = document.getElementById('tfResults');
   res.style.display = 'block';
   document.getElementById('tfCards').innerHTML = `<div class="tf-loading"><div class="spinner"></div><p style="color:rgba(255,255,255,.5)">Recherche en cours...</p></div>`;
 
   try {
-    const seen = new Map();
-    for (const q of queries) {
-      try {
-        const r = await tfApi('/api/places', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            endpoint: 'searchText',
-            textQuery: q,
-            locationBias: { circle: { center: { latitude: tfLat, longitude: tfLng }, radius } },
-            languageCode: 'fr',
-            maxResultCount: 20
-          })
-        }, sid);
-        await tfCheckRefusal(r);
-        const d = await r.json();
-        if (d.error) console.warn('Places API error:', d.error);
-        (d.places || []).forEach(p => { if (!seen.has(p.id)) seen.set(p.id, p); });
-      } catch(e) { if (e.refusal) throw e; console.warn('Query failed:', e.message); }
-    }
+    const run = await tfRunQueries(radius, sid);
 
-    tfResults = Array.from(seen.values()).map(p => ({
+    tfResults = run.places.map(p => ({
       id: p.id,
       name: p.displayName?.text || 'Nom inconnu',
       address: p.formattedAddress || 'Adresse non disponible',
       rating: p.rating ?? null,
       reviews: p.userRatingCount ?? 0,
       open: p.currentOpeningHours?.openNow ?? null,
-      photo: p.photos?.[0]?.name ?? null,
+      photo: null,
       distance: km(tfLat, tfLng, p.location?.latitude ?? tfLat, p.location?.longitude ?? tfLng),
       phone: p.nationalPhoneNumber ?? null,
       website: p.websiteUri ?? null,
@@ -2342,7 +2337,7 @@ async function tfSearchWithFilter() {
       primaryType: p.primaryType || '',
     })).filter(c => c.distance <= radius / 1000).sort((a, b) => a.distance - b.distance);
 
-    incrementSearch();
+    if (!run.cached) incrementSearch();
     const count = filterResults(tfResults).length;
     document.getElementById('tfCount').innerHTML = `<span>${count}</span> société${count > 1 ? 's' : ''} trouvée${count > 1 ? 's' : ''}`;
     document.getElementById('tfLoc').textContent = userHasPro
@@ -2377,7 +2372,6 @@ function tfHiddenInfoUpdate(){
   box.innerHTML = n ? `🙈 ${n} société${n>1?'s':''} masquée${n>1?'s':''} (pas intéressée${n>1?'s':''}) · <button onclick="tfToggleHidden()">${tfShowHidden?'Les cacher':'Les afficher'}</button>` : '';
   const cs=document.querySelector('#tfCount span'); if(cs) cs.textContent=filterResults(tfResults).filter(c=>tpNetStatus(c.id)!=='no').length;
 }
-function tfPhotoUrl(name){return name?`/api/places?endpoint=photo&name=${encodeURIComponent(name)}&maxWidthPx=80`:null;}
 function tfRenderCards(){
   const grid=document.getElementById('tfCards');
   tfHiddenInfoUpdate();
@@ -2395,9 +2389,8 @@ function tfRenderCards(){
   const results = filtered;
   grid.innerHTML=results.map((c,i)=>{
     const stars=c.rating?`<span class="tf-stars">${'★'.repeat(Math.floor(c.rating))}${'☆'.repeat(5-Math.floor(c.rating))}</span><span class="tf-rating">${c.rating.toFixed(1)}</span><span class="tf-rcount">(${c.reviews})</span>`:'<span style="font-size:.75rem;color:rgba(255,255,255,.25)">Pas noté</span>';
-    const photo=tfPhotoUrl(c.photo);
-    const img=photo?`<img data-photo="${esc(c.photo)}" alt="" onerror="this.parentElement.innerHTML='🏢'"/>`:'🏢';
-    const badge=c.open===true?'<span class="tf-badge tf-badge-open">● Ouvert</span>':c.open===false?'<span class="tf-badge tf-badge-closed">● Fermé</span>':'';
+    const img='🏢';
+    const badge='';
     const ix=tfResults.indexOf(c);
     return `<div class="tf-card${tpNetStatus(c.id)==='no'?' tpn-masked':''}" style="animation-delay:${i*55}ms" onclick="tfOpenModal(${ix})">
       <div class="tf-card-head"><div class="tf-avatar">${img}</div><div>${badge}</div></div>
@@ -2412,22 +2405,17 @@ function tfRenderCards(){
       ${tpNetCardBar(c,ix)}
     </div>`;
   }).join('');
-  tfLoadPhotos(grid);
 }
 
 function tfOpenModal(idx){
   const c=tfResults[idx];if(!c)return;
-  const hours=c.open===true?'<span style="color:#34d399">Ouvert maintenant</span>':c.open===false?'<span style="color:#f87171">Fermé maintenant</span>':'<span style="color:rgba(255,255,255,.3)">Non renseigné</span>';
-  const photo=tfPhotoUrl(c.photo);
-  document.getElementById('modalHeader').innerHTML=`${photo?`<img data-photo="${esc(c.photo)}" alt="" style="width:100%;height:160px;object-fit:cover;border-radius:var(--r-xl) var(--r-xl) 0 0;display:block" onerror="this.remove()"/>`:''}
-  <div style="padding:${photo?'16':'24'}px 24px 0"><div class="modal-tag">Société de transport</div><div class="modal-name">${esc(c.name)}</div></div>`;
-  tfLoadPhotos(document.getElementById('modalHeader'));
+  document.getElementById('modalHeader').innerHTML=`
+  <div style="padding:24px 24px 0"><div class="modal-tag">Société de transport</div><div class="modal-name">${esc(c.name)}</div></div>`;
   document.getElementById('modalBody').innerHTML=`<div>
     <div class="modal-info-row"><span class="modal-info-icon">📍</span><div class="modal-info-content"><span class="modal-info-label">Adresse</span><span class="modal-info-val">${esc(c.address)}</span></div></div>
     <div class="modal-info-row"><span class="modal-info-icon">📞</span><div class="modal-info-content"><span class="modal-info-label">Téléphone</span>${c.phone?`<a class="modal-info-val modal-info-link" href="tel:${telOf(c.phone)}">${esc(c.phone)}</a>`:'<span class="modal-info-val" style="color:rgba(255,255,255,.3)">Non renseigné</span>'}</div></div>
     <div class="modal-info-row"><span class="modal-info-icon">🌐</span><div class="modal-info-content"><span class="modal-info-label">Site web</span>${safeUrl(c.website)?`<a class="modal-info-val modal-info-link" href="${esc(safeUrl(c.website))}" target="_blank" rel="noopener">${esc(c.website.replace(/^https?:\/\//,'').slice(0,40))}</a>`:'<span class="modal-info-val" style="color:rgba(255,255,255,.3)">Non renseigné</span>'}</div></div>
     ${c.rating?`<div class="modal-info-row"><span class="modal-info-icon">⭐</span><div class="modal-info-content"><span class="modal-info-label">Note Google</span><span class="modal-info-val" style="color:var(--amber)">${'★'.repeat(Math.floor(c.rating))} ${c.rating}/5 · ${c.reviews} avis</span></div></div>`:''}
-    <div class="modal-info-row"><span class="modal-info-icon">🕐</span><div class="modal-info-content"><span class="modal-info-label">Statut</span><div>${hours}</div></div></div>
     <div class="modal-info-row"><span class="modal-info-icon">◎</span><div class="modal-info-content"><span class="modal-info-label">Distance</span><span class="modal-info-val" style="color:#5b8aff">${c.distance} km</span></div></div>
   </div><div class="tpn-mbox" id="tpnModalBox"></div>`;
   tpNetModalButtons(idx);
